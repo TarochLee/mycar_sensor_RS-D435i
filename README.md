@@ -1,18 +1,18 @@
 # mycar_sensor_rs_d435i
 
-ROS 2 Humble C++ driver for Intel RealSense D435i using V4L2 for RGB/depth and Linux IIO for IMU.
+基于 ROS 2 Humble 的 Intel RealSense D435i C++ 驱动，使用 V4L2 获取 RGB/深度图像，使用 Linux IIO 获取 IMU 数据。
 
-## v0.6 architecture
+## v1.0 架构
 
-This version moves the lifecycle state machine to `SensorMaster`.
+此版本将生命周期状态机移至 `SensorMaster`。
 
-Top-level lifecycle controlled by `SensorMaster`:
+顶层生命周期由 `SensorMaster` 控制：
 
 ```text
 Idle -> Initializing -> Publishing -> Releasing -> ErrorReconnecting
 ```
 
-Each sensor task implements only its own device operations through the polymorphic `MySensor` interface:
+每个传感器任务通过多态接口 `MySensor` 仅实现自己的设备操作：
 
 ```cpp
 bool initialize();
@@ -20,7 +20,7 @@ FrameResult process();
 void release();
 ```
 
-Frame-level behavior during `Publishing`:
+`Publishing` 状态下的帧级行为：
 
 ```text
 ReceiveFrame -> PublishFrame
@@ -28,17 +28,17 @@ ReceiveFrame -> DropFrame
 ReceiveFrame -> FatalError
 ```
 
-A dropped frame is discarded and the same task continues. A fatal error or heartbeat timeout causes `SensorMaster` to release that sensor and reconnect it.
+丢弃的帧会被扔掉，同一任务继续运行。若发生致命错误或心跳超时，`SensorMaster` 会释放该传感器并重新连接。
 
-## Threads
+## 线程
 
-`SensorMaster` starts three independent worker threads:
+`SensorMaster` 启动三个独立的工作线程：
 
-- RGB task: `/dev/video6` -> `/image/d435i/data_raw/rgb`
-- Depth task: `/dev/video2` -> aligned `32FC1` meter depth -> `/image/d435i/data_raw/depth`
-- IMU task: IIO accel/gyro -> `/imu/d435i/data_raw`
+- RGB 任务：`/dev/video6` -> `/image/d435i/data_raw/rgb`
+- 深度任务：`/dev/video2` -> 对齐的 `32FC1` 米制深度 -> `/image/d435i/data_raw/depth`
+- IMU 任务：IIO 加速度计/陀螺仪 -> `/imu/d435i/data_raw`
 
-## Build
+## 构建
 
 ```bash
 cd ~/workspace/ws_myplane
@@ -50,4 +50,4 @@ ros2 launch mycar_sensor_rs_d435i d435i_sensor.launch.py
 
 ## QoS
 
-Publishers use `rclcpp::SensorDataQoS()` and therefore Best Effort reliability.
+发布者使用 `rclcpp::SensorDataQoS()`，因此采用 Best Effort 可靠性策略。
