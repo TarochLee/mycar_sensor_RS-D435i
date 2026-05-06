@@ -1,0 +1,8 @@
+d435i_sensor_node:
+  ros__parameters:
+    imu:
+      accel_device: "/sys/bus/iio/devices/iio:device0"
+      gyro_device: "/sys/bus/iio/devices/iio:device1"
+      topic: "/imu/d435i/data_raw"
+      frame_id: "d435i_imu_link"
+      frequency_hz: 100.0

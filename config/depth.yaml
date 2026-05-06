@@ -1,0 +1,12 @@
+d435i_sensor_node:
+  ros__parameters:
+    depth:
+      device: "/dev/video2"
+      topic: "/image/d435i/data_raw/depth"
+      frame_id: "d435i_color_optical_frame"
+      width: 1280
+      height: 720
+      fps: 30
+      pixel_format: "Z16 "
+      min_depth_m: 0.10
+      max_depth_m: 10.0

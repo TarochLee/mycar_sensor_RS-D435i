@@ -1,0 +1,10 @@
+d435i_sensor_node:
+  ros__parameters:
+    rgb:
+      device: "/dev/video6"
+      topic: "/image/d435i/data_raw/rgb"
+      frame_id: "d435i_color_optical_frame"
+      width: 1280
+      height: 720
+      fps: 30
+      pixel_format: "YUYV"
